@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Reanimación Cardiopulmonar Neonatal y Pediátrica</title>
+    <style>
+        :root {
+            --primary-blue: #0252b3;
+            --dark-blue: #0a387e;
+            --light-blue: #f0f7ff;
+            --header-bg: linear-gradient(135deg, #0a387e, #1a62c6);
+            --header-text: #ffffff;
+            --text-color: #2c3e50;
+            --text-light: #546e7a;
+            --bg-color: #f4f7fa;
+            --card-bg: #ffffff;
+            --sidebar-width: 320px;
+            --correct-green: #1b5e20;
+            --correct-bg: #e8f5e9;
+            --correct-border: #a5d6a7;
+            --incorrect-red: #b71c1c;
+            --incorrect-bg: #ffebee;
+            --incorrect-border: #ef9a9a;
+            --warning-orange: #e65100;
+            --warning-bg: #fff3e0;
+            --warning-border: #ffb74d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Progress Bar Top */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #e0e6ed;
+            z-index: 2000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4caf50, #00c853);
+            transition: width 0.2s ease;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: var(--sidebar-width);
+            background: #ffffff;
+            border-right: 1px solid #e1e8ed;
+            height: 100%;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.03);
+        }
+
+        #sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 30px 24px;
+            background: var(--header-bg);
+            color: white;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.3px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(10,56,126,0.15);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 15px 0;
+        }
+
+        .nav-item {
+            padding: 16px 24px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #455a64;
+            border-bottom: 1px solid #f8f9fa;
+            line-height: 1.4;
+        }
+
+        .nav-item:hover {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border-left-color: var(--primary-blue);
+        }
+
+        .nav-item.active {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border-left: 4px solid var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        #main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 60px 8%;
+            overflow-y: auto;
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            scroll-behavior: smooth;
+            background: var(--bg-color);
+        }
+
+        #main-content.expanded {
+            margin-left: 0;
+        }
+
+        #toggle-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1100;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(2,82,179,0.3);
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #toggle-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(2,82,179,0.4);
+        }
+
+        #toggle-btn.shifted {
+            left: calc(var(--sidebar-width) + 20px);
+        }
+
+        /* Typography & Structure */
+        header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--dark-blue);
+            font-size: 2.3rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: var(--dark-blue);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            color: var(--primary-blue);
+            margin: 35px 0 15px 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        h4 {
+            color: var(--dark-blue);
+            margin: 20px 0 10px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 1.05rem;
+            color: var(--text-color);
+            margin-bottom: 16px;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            color: var(--text-color);
+        }
+
+        b, strong {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .module-section {
+            background-color: var(--card-bg);
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 16px;
+            border: 1px solid #e6ecf1;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        /* Glossary Container */
+        .glossary-box {
+            background-color: #f9fbf7;
+            border: 1px solid #e1ebd6;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 35px;
+        }
+
+        .glossary-box h3 {
+            margin-top: 0;
+            color: #33691e;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #e1ebd6;
+            padding-bottom: 10px;
+        }
+
+        .glossary-item {
+            margin-top: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e1ebd6;
+        }
+
+        .glossary-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .term {
+            font-weight: 700;
+            color: #33691e;
+            font-size: 1.05rem;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .definition {
+            font-size: 1rem;
+            color: #4f5e46;
+            line-height: 1.5;
+        }
+
+        /* Center SVG & Images */
+        .img-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            background: #ffffff;
+            padding: 30px 20px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .img-container svg, .img-container img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .img-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        /* Data Tables styling */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: var(--dark-blue);
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            background: #ffffff;
+            border-bottom: 1px solid #edf2f7;
+            color: var(--text-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fdfeff;
+        }
+
+        /* Alert/Info Blocks */
+        .alert-box {
+            background-color: var(--warning-bg);
+            border-left: 5px solid var(--warning-orange);
+            border-top: 1px solid var(--warning-border);
+            border-right: 1px solid var(--warning-border);
+            border-bottom: 1px solid var(--warning-border);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+
+        .alert-box strong {
+            color: var(--warning-orange);
+        }
+
+        .info-box {
+            background-color: #edf7ed;
+            border-left: 5px solid #2e7d32;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-size: 1.05rem;
+        }
+        
+        .info-box strong {
+            color: #2e7d32;
+        }
+
+        /* Quiz Module Sandbox */
+        .quiz-container {
+            max-width: 100%;
+            margin: 30px 0;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quiz-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #edf2f7;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), #00c853);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .quiz-counter {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .question-card {
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 18px 24px;
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text-color);
+            transition: martial 0.15s ease, transform 0.15s ease;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            background-color: #fafbfc;
+            border-color: var(--primary-blue);
+            transform: translateY(-1px);
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-green);
+            font-weight: 700;
+        }
+
+        .option-btn.correct::after {
+            content: " ✓";
+            float: right;
+        }
+
+        .option-btn.incorrect {
+            background-color: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+            color: var(--incorrect-red);
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback.success {
+            background-color: var(--correct-bg);
+            color: var(--correct-green);
+            border: 1px solid var(--correct-border);
+        }
+
+        .feedback.error {
+            background-color: var(--incorrect-bg);
+            color: var(--incorrect-red);
+            border: 1px solid var(--incorrect-border);
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 25px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(2,82,179,0.15);
+            display: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-blue);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(2,82,179,0.25);
+        }
+
+        .btn-success {
+            background: #2e7d32;
+        }
+
+        .btn-success:hover {
+            background: #1b5e20;
+        }
+
+        #quiz-start {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 45px;
+            background: #fffdf0;
+            border-radius: 16px;
+            border: 2px solid #fbc02d;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            margin: 20px 0;
+            letter-spacing: -1px;
+        }
+
+        .result-bar {
+            width: 100%;
+            max-width: 350px;
+            height: 14px;
+            background: #edf2f7;
+            border-radius: 10px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .result-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .result-message {
+            font-size: 1.25rem;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+
+        /* Responsiveness viewports */
+        @media (max-width: 1024px) {
+            #main-content {
+                padding: 50px 5%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #sidebar {
+                width: 100%;
+                transform: translateY(-100%);
+            }
+            #sidebar.collapsed {
+                transform: translateY(0);
+            }
+            #main-content {
+                margin-left: 0;
+                padding: 80px 24px 40px 24px;
+            }
+            #toggle-btn.shifted {
+                left: 15px;
+                top: 15px;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .module-section {
+                padding: 24px;
+            }
+            .quiz-container {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <button id="toggle-btn" class="shifted" onclick="toggleSidebar()">☰ Índice</button>
+
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <span>📚 Índice del Curso</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item" onclick="scrollToSection('intro', this)">1. Introducción y Cadena de Supervivencia</li>
+            <li class="nav-item" onclick="scrollToSection('neonatal', this)">2. RCP Neonatal Completa</li>
+            <li class="nav-item" onclick="scrollToSection('pediatric-bls', this)">3. Soporte Vital Básico Pediátrico</li>
+            <li class="nav-item" onclick="scrollToSection('pediatric-als', this)">4. Soporte Vital Avanzado</li>
+            <li class="nav-item" onclick="scrollToSection('drugs', this)">5. Farmacología en RCP</li>
+            <li class="nav-item" onclick="scrollToSection('post-ethics', this)">6. Post-Resucitación y Ética</li>
+            <li class="nav-item" onclick="scrollToSection('quiz', this)">7. Test de Autoevaluación</li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <header id="intro" style="padding-top: 30px;">
+            <h1>Curso de Reanimación Cardiopulmonar Neonatal y Pediátrica</h1>
+            <p>Bienvenido al curso interactivo de RCP Neonatal y Pediátrica. Este material está diseñado para profesionales con nivel universitario, abordando los protocolos actualizados basados en las guías del European Resuscitation Council (ERC) y la Asociación Española de Pediatría.</p>
+            <div class="info-box">
+                <strong>Objetivo:</strong> Dominar las técnicas de reanimación cardiopulmonar desde el neonato hasta el adolescente, incluyendo soporte vital básico, avanzado, farmacología y cuidados post-resucitación.
+            </div>
+        </header>
+
+        <!-- Módulo 1 -->
+        <section class="module-section" id="mod-intro">
+            <h2>Módulo 1: Introducción y Cadena de Supervivencia</h2>
+            <h3>La Parada Cardiorrespiratoria en Pediatría</h3>
+            <p>La parada cardiorrespiratoria (PCR) es la interrupción brusca, generalmente inesperada y potencialmente reversible de la circulación sanguínea y la respiración espontánea. En pacientes pediátricos, la PCR <b>suele ser consecuencia del deterioro de las funciones respiratorias o circulatorias</b> secundarias a una enfermedad o accidente, a diferencia del adulto donde predominan las causas cardíacas primarias.</p>
+            
+            <p>Las causas principales de PCR pediátrica incluyen:</p>
+            <ul>
+                <li><b>Fallo respiratorio:</b> Obstrucción de vía aérea (OVACE), laringitis, crup, bronquiolitis, neumonías, ahogamientos.</li>
+                <li><b>Fallo circulatorio:</b> Hipovolemia (hemorragias, deshidratación, quemaduras), shock séptico o anafilaxia.</li>
+                <li><b>Fallo cardíaco primario:</b> Canalopatías, arritmias, cardiopatías congénitas (infrecuente).</li>
+                <li><b>Depresión del SNC:</b> Convulsiones prolongadas, TCE, intoxicaciones.</li>
+            </ul>
+
+            <h3>La Cadena de Supervivencia Pediátrica</h3>
+            <p>La cadena de supervivencia es la secuencia de actuaciones a realizar ante una PCR para reducir su morbimortalidad. Sus eslabones son:</p>
+
+            <div class="img-container">
+                <svg width="700" height="280" viewBox="0 0 700 280">
+                    <defs>
+                        <linearGradient id="link1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4caf50" />
+                            <stop offset="100%" stop-color="#2e7d32" />
+                        </linearGradient>
+                        <linearGradient id="link2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff9800" />
+                            <stop offset="100%" stop-color="#e65100" />
+                        </linearGradient>
+                        <linearGradient id="link3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2196f3" />
+                            <stop offset="100%" stop-color="#0d47a1" />
+                        </linearGradient>
+                        <linearGradient id="link4" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#f44336" />
+                            <stop offset="100%" stop-color="#b71c1c" />
+                        </linearGradient>
+                        <linearGradient id="link5" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#9c27b0" />
+                            <stop offset="100%" stop-color="#4a148c" />
+                        </linearGradient>
+                        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.2"/>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Arrow connectors -->
+                    <g stroke="#555" stroke-width="3" fill="none" marker-end="url(#arrowEnd)">
+                        <defs>
+                            <marker id="arrowEnd" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L9,3 L0,6" fill="#555"/>
+                            </marker>
+                        </defs>
+                        <line x1="125" y1="100" x2="165" y2="100" />
+                        <line x1="275" y1="100" x2="315" y2="100" />
+                        <line x1="425" y1="100" x2="465" y2="100" />
+                        <line x1="575" y1="100" x2="615" y2="100" />
+                    </g>
+
+                    <!-- Link 1: Prevención -->
+                    <rect x="10" y="50" width="115" height="100" rx="10" fill="url(#link1)" filter="url(#shadow)"/>
+                    <text x="67" y="85" font-weight="bold" fill="white" text-anchor="middle" font-size="11">1. PREVENCIÓN</text>
+                    <text x="67" y="105" fill="white" text-anchor="middle" font-size="10">Anticipación</text>
+                    <text x="67" y="120" fill="white" text-anchor="middle" font-size="10">y detección</text>
+                    <text x="67" y="135" fill="white" text-anchor="middle" font-size="10">precoz</text>
+
+                    <!-- Link 2: Activación -->
+                    <rect x="165" y="50" width="110" height="100" rx="10" fill="url(#link2)" filter="url(#shadow)"/>
+                    <text x="220" y="85" font-weight="bold" fill="white" text-anchor="middle" font-size="11">2. ACTIVACIÓN</text>
+                    <text x="220" y="105" fill="white" text-anchor="middle" font-size="10">Llamar 112</text>
+                    <text x="220" y="120" fill="white" text-anchor="middle" font-size="10">/ Equipo</text>
+                    <text x="220" y="135" fill="white" text-anchor="middle" font-size="10">emergencias</text>
+
+                    <!-- Link 3: RCP -->
+                    <rect x="315" y="50" width="110" height="100" rx="10" fill="url(#link3)" filter="url(#shadow)"/>
+                    <text x="370" y="85" font-weight="bold" fill="white" text-anchor="middle" font-size="11">3. RCP PRECOZ</text>
+                    <text x="370" y="105" fill="white" text-anchor="middle" font-size="10">SVB / SVAP</text>
+                    <text x="370" y="120" fill="white" text-anchor="middle" font-size="10">Compresiones</text>
+                    <text x="370" y="135" fill="white" text-anchor="middle" font-size="10">y ventilación</text>
+
+                    <!-- Link 4: Desfibrilación -->
+                    <rect x="465" y="50" width="110" height="100" rx="10" fill="url(#link4)" filter="url(#shadow)"/>
+                    <text x="520" y="85" font-weight="bold" fill="white" text-anchor="middle" font-size="11">4. DESFIBRILACIÓN</text>
+                    <text x="520" y="105" fill="white" text-anchor="middle" font-size="10">DEA o Manual</text>
+                    <text x="520" y="120" fill="white" text-anchor="middle" font-size="10">4 J/kg</text>
+
+                    <!-- Link 5: Post-resucitación -->
+                    <rect x="615" y="50" width="80" height="100" rx="10" fill="url(#link5)" filter="url(#shadow)"/>
+                    <text x="655" y="85" font-weight="bold" fill="white" text-anchor="middle" font-size="10">5. POST-</text>
+                    <text x="655" y="100" font-weight="bold" fill="white" text-anchor="middle" font-size="10">RCP</text>
+                    <text x="655" y="120" fill="white" text-anchor="middle" font-size="10">Cuidados</text>
+                    <text x="655" y="135" fill="white" text-anchor="middle" font-size="10">avanzados</text>
+                </svg>
+                <div class="img-caption">Figura 1: Cadena de Supervivencia Pediátrica</div>
+            </div>
+
+            <h3>Apnea Primaria vs Apnea Secundaria</h3>
+            <p>En situaciones de anoxia/asfixia se producen dos fases:</p>
+            <ul>
+                <li><b>Apnea primaria:</b> Fase inicial donde el feto incrementa la frecuencia respiratoria, posteriormente entra en apnea que se acompaña de bradicardia. <b>La estimulación puede desencadenar la respiración espontánea.</b></li>
+                <li><b>Apnea secundaria:</b> Si la asfixia se prolonga, tras un periodo de movimientos respiratorios irregulares (gasping) se inicia la apnea secundaria con descenso de la frecuencia cardíaca y la presión arterial. <b>Requiere maniobras de reanimación completas.</b></li>
+            </ul>
+            <div class="alert-box">
+                <strong>Importante:</strong> En el momento del nacimiento no es posible distinguir si un recién nacido está en apnea primaria o secundaria. El reanimador debe asumir que se encuentra en apnea secundaria y no demorar las medidas de reanimación.
+            </div>
+
+            <div class="glossary-box">
+                <h3>Glosario del Módulo 1</h3>
+                <div class="glossary-item">
+                    <span class="term">PCR:</span>
+                    <div class="definition">Parada Cardiorrespiratoria. Interrupción brusca de la circulación y respiración espontáneas.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Apnea Primaria:</span>
+                    <div class="definition">Fase inicial de asfixia donde la estimulación puede desencadenar la respiración espontánea.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Apnea Secundaria:</span>
+                    <div class="definition">Fase tardía con bradicardia e hipotensión. Requiere reanimación activa. No distinguible clínicamente de la primaria.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Gasping:</span>
+                    <div class="definition">Movimientos respiratorios irregulares o "boqueadas" que preceden a la apnea secundaria.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">RCE:</span>
+                    <div class="definition">Recuperación de la Circulación Espontánea. Retorno de latido y perfusión detectable.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 2 -->
+        <section class="module-section" id="neonatal">
+            <h2>Módulo 2: RCP Neonatal</h2>
+            <h3>Preparación para la Reanimación</h3>
+            <p>En el embarazo de riesgo la madre debe ser trasladada antes del parto a un centro con capacitación para realizar una reanimación neonatal completa. <b>El útero es el medio de transporte óptimo.</b></p>
+            
+            <h4>Personal necesario</h4>
+            <ul>
+                <li><b>Partos de bajo riesgo:</b> Al menos una persona entrenada en maniobras de reanimación neonatal inicial y localizable otra persona capaz de realizar la reanimación completa.</li>
+                <li><b>Partos de alto riesgo:</b> Debe estar en el paritorio al menos una persona entrenada en RCP completa. Cuando se prevea un neonato severamente deprimido deben estar presentes dos personas expertas: una para ventilar/intubar y otra para monitorizar/masaje/fármacos.</li>
+            </ul>
+
+            <h4>Material indispensable</h4>
+            <p>Cuna de calor radiante, fuente de O₂ y aire medicinal, mezclador de gases, aspirador con manómetro, bolsas autoinflables (250-500 mL), mascarillas faciales, laringoscopio con pala recta (nº 0,00 para prematuros; nº 1 para término), tubos endotraqueales (2,5 a 4 mm), equipo para canalización de vasos umbilicales, adrenalina (diluir al 1:10.000), bicarbonato 1M, expansores de volumen.</p>
+
+            <h3>Evaluación Inicial y Estabilización</h3>
+            <p>Se basa en 4 preguntas: ¿El líquido amniótico es claro? ¿La gestación es a término? ¿El recién nacido respira o llora? ¿Tiene buen tono?</p>
+            
+            <div class="img-container">
+                <svg width="600" height="220" viewBox="0 0 600 220">
+                    <defs>
+                        <linearGradient id="grad-yes" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#4caf50"/>
+                            <stop offset="100%" stop-color="#2e7d32"/>
+                        </linearGradient>
+                        <linearGradient id="grad-no" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff5722"/>
+                            <stop offset="100%" stop-color="#d84315"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Decision Diamond -->
+                    <polygon points="300,10 450,80 300,150 150,80" fill="#fff" stroke="#0d47a1" stroke-width="3"/>
+                    <text x="300" y="75" text-anchor="middle" font-weight="bold" font-size="13" fill="#0d47a1">¿Líquido claro? ¿A término?</text>
+                    <text x="300" y="95" text-anchor="middle" font-weight="bold" font-size="13" fill="#0d47a1">¿Respira o llora? ¿Buen tono?</text>
+
+                    <!-- YES Arrow -->
+                    <path d="M300,150 L300,190" stroke="#4caf50" stroke-width="3"/>
+                    <rect x="200" y="190" width="200" height="25" rx="5" fill="url(#grad-yes)"/>
+                    <text x="300" y="207" text-anchor="middle" font-weight="bold" fill="white" font-size="11">Cuidados de rutina / Piel con piel</text>
+
+                    <!-- NO Arrow -->
+                    <path d="M150,80 L50,80 L50,180 L200,180" stroke="#ff5722" stroke-width="3" fill="none"/>
+                    <rect x="200" y="165" width="200" height="25" rx="5" fill="url(#grad-no)"/>
+                    <text x="300" y="182" text-anchor="middle" font-weight="bold" fill="white" font-size="11">Estabilización Inicial</text>
+                    
+                    <!-- Labels -->
+                    <text x="310" y="165" font-weight="bold" fill="#4caf50" font-size="12">SÍ</text>
+                    <text x="130" y="70" font-weight="bold" fill="#ff5722" font-size="12">NO →</text>
+                </svg>
+                <div class="img-caption">Figura 2: Algoritmo de decisión inicial en paritorio</div>
+            </div>
+
+            <p>Si alguna respuesta no es afirmativa, proceder a la <b>Estabilización Inicial</b>:</p>
+            <ol>
+                <li><b>Evitar pérdida de calor:</b> Fuente de calor radiante. En prematuros, usar bolsas de plástico (polietileno).</li>
+                <li><b>Abrir vía aérea:</b> Posición neutra o ligera extensión. Aspirar si es necesario (presión &lt; 100 mmHg o 20 cmH₂O).</li>
+                <li><b>Secar y estimular:</b> Toallas precalentadas y palmadas en planta de los pies. Reposicionar si es necesario.</li>
+            </ol>
+
+            <h3>Ventilación con Presión Positiva (VPP)</h3>
+            <p><b>Indicaciones:</b> Apnea, gasping o FC &lt; 100 lpm tras medidas iniciales.</p>
+            <ul>
+                <li><b>Dispositivo:</b> Bolsa autoinflable (250-500 ml) con válvula de seguridad a 30 cmH₂O o Tubo en T (Neopuff).</li>
+                <li><b>Presiones:</b> PIP inicial 20-25 cmH₂O (puede requerir hasta 30-40 cmH₂O en primeras insuflaciones). PEEP 4-5 cmH₂O.</li>
+                <li><b>FiO₂:</b> Iniciar con aire (21%) o concentraciones bajas (30-35%). Guiarse por SpO₂ preductal (mano derecha). Objetivo a los 5-8 min: ~90%. No usar O₂ al 100% de inicio.</li>
+                <li><b>Ritmo:</b> 30-60 rpm.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Evaluación de la VPP:</strong> La mejoría de la frecuencia cardíaca es el mejor indicador de una ventilation correcta. La mejoría del color y el correcto desplazamiento del tórax confirman la técnica adecuada.
+            </div>
+
+            <h3>Intubación Endotraqueal Neonatal</h3>
+            <p><b>Indicaciones:</b> VPP ineficaz, aspiración de meconio si deprimido, hernia diafragmática, prematuridad extrema o reanimación prolongada.</p>
+            
+            <table>
+                <tr>
+                    <th>Parámetro</th>
+                    <th>Valor / Fórmula</th>
+                </tr>
+                <tr>
+                    <td>Diámetro TET (mm)</td>
+                    <td>&lt;1kg: 2.5 | 1-2kg: 3.0 | 2-3kg: 3.5 | &gt;3kg: 3.5-4.0</td>
+                </tr>
+                <tr>
+                    <td>Profundidad oral (cm)</td>
+                    <td>Peso (kg) + 6</td>
+                </tr>
+                <tr>
+                    <td>Profundidad nasal (cm)</td>
+                    <td>Peso (kg) + 7</td>
+                </tr>
+                <tr>
+                    <td>Laringoscopio</td>
+                    <td>Pala recta nº 0 (prematuros), nº 1 (término)</td>
+                </tr>
+            </table>
+
+            <div class="alert-box">
+                <strong>Intubación y meconio:</strong> Si el líquido amniótico es meconial y el niño nace deprimido (apnea, hipotonía, respiración ineficaz), se debe evitar el secado y estimulación, colocar bajo calor radiante e intubar inmediatamente para aspirar tráquea bajo visión directa.
+            </div>
+
+            <h3>Masaje Cardíaco Neonatal</h3>
+            <p><b>Indicación:</b> FC &lt; 60 lpm tras 30 seg de VPP efectiva.</p>
+            <ul>
+                <li><b>Técnica preferida:</b> Dos pulgares sobre tercio inferior del esternón (por debajo de la línea intermamilar), abrazando el tórax con los demás dedos.</li>
+                <li><b>Alternativa:</b> Dos dedos perpendiculares al esternón (útil si un solo reanimador).</li>
+                <li><b>Profundidad:</b> 1/3 del diámetro AP del tórax.</li>
+                <li><b>Relación:</b> 3 compresiones : 1 ventilación (120 eventos/minuto).</li>
+            </ul>
+
+            <div class="img-container">
+                <img src="https://image.qwenlm.ai/public_source/bda2be44-5ac1-49c6-92a1-7bfd047ebcf4/157844038-a589-4aa8-887b-22454e01b5c1.png" alt="Esquema de la Técnica de Masaje Cardíaco Neonatal (Dos Pulgares)">
+                <div class="img-caption">Figura 3: Técnica de masaje cardíaco neonatal con dos pulgares</div>
+            </div>
+
+            <h3>Fármacos en RCP Neonatal</h3>
+            <p><b>Adrenalina:</b> Indicación si FC &lt; 60 lpm tras 30 seg de VPP + masaje. Dosis: 0,01-0,03 mg/kg IV/IO (0,1-0,3 ml/kg de 1:10.000). Vía ET: 0,03-0,1 mg/kg. Repetir cada 3-5 min.</p>
+            <p><b>Expansores de volumen:</b> 10 ml/kg (SF o Ringer Lactato) si sospecha de hipovolemia (hemorragia, transfusión feto-materna, mal respuesta).</p>
+            <p><b>Naloxona:</b> 0,1 mg/kg si depresión respiratoria por narcóticos maternos. No usar en hijos de madres adictas.</p>
+
+            <div class="glossary-box">
+                <h3>Glosario del Módulo 2</h3>
+                <div class="glossary-item">
+                    <span class="term">MR SOPA:</span>
+                    <div class="definition">Máscara, Reposición, Succión, Oral (abrir boca), Presión (aumentar), Alternativa vía aérea. Pasos para corregir VPP ineficaz.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Saturación Preductal:</span>
+                    <div class="definition">SpO₂ medida en mano derecha, refleja la oxigenación cerebral y coronaria antes del cierre del ductus arterioso.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">PEEP:</span>
+                    <div class="definition">Presión Positiva al Final de la Espiración. Mantiene los alvéolos abiertos. Normal: 4-5 cmH₂O.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 3 -->
+        <section class="module-section" id="pediatric-bls">
+            <h2>Módulo 3: Soporte Vital Básico (SVB) Pediátrico</h2>
+            <h3>Secuencia de Actuación SVB</h3>
+            <p>El SVB es el conjunto de actuaciones que permiten identificar y actuar ante una PCR sin equipamiento específico. En Pediatría se mantiene la secuencia <b>ABC</b> (vía aérea, ventilación, compresiones) debido al origen frecuentemente asfíctico de la PCR.</p>
+
+            <div class="img-container">
+                <svg width="550" height="450" viewBox="0 0 550 450">
+                    <defs>
+                        <linearGradient id="svb-grad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1976d2"/>
+                            <stop offset="100%" stop-color="#0d47a1"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Step 1 -->
+                    <rect x="175" y="10" width="200" height="50" rx="8" fill="url(#svb-grad)"/>
+                    <text x="275" y="40" text-anchor="middle" font-weight="bold" fill="white" font-size="13">1. ¿Responde al estímulo?</text>
+
+                    <path d="M275,60 L275,85" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Step 2 -->
+                    <rect x="175" y="85" width="200" height="50" rx="8" fill="#fff" stroke="#1976d2" stroke-width="3"/>
+                    <text x="275" y="115" text-anchor="middle" font-weight="bold" fill="#0d47a1" font-size="13">2. Gritar AYUDA / Abrir vía aérea</text>
+
+                    <path d="M275,135 L275,160" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Step 3 -->
+                    <rect x="175" y="160" width="200" height="50" rx="8" fill="#fff" stroke="#1976d2" stroke-width="3"/>
+                    <text x="275" y="190" text-anchor="middle" font-weight="bold" fill="#0d47a1" font-size="13">3. VER-OÍR-SENTIR (≤10s)</text>
+
+                    <path d="M275,210 L275,235" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Step 4 -->
+                    <rect x="175" y="235" width="200" height="50" rx="8" fill="#fff" stroke="#ff9800" stroke-width="3"/>
+                    <text x="275" y="265" text-anchor="middle" font-weight="bold" fill="#e65100" font-size="13">4. 5 VENTILACIONES DE RESCATE</text>
+
+                    <path d="M275,285 L275,310" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Step 5 -->
+                    <rect x="175" y="310" width="200" height="50" rx="8" fill="#fff" stroke="#f44336" stroke-width="3"/>
+                    <text x="275" y="340" text-anchor="middle" font-weight="bold" fill="#c62828" font-size="13">5. COMPRESIONES 15:2</text>
+
+                    <path d="M275,360 L275,385" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Step 6 -->
+                    <rect x="175" y="385" width="200" height="50" rx="8" fill="#fff" stroke="#4caf50" stroke-width="3"/>
+                    <text x="275" y="415" text-anchor="middle" font-weight="bold" fill="#2e7d32" font-size="13">6. REEVALUAR CADA 2 MIN</text>
+                </svg>
+                <div class="img-caption">Figura 4: Secuencia del Soporte Vital Básico Pediátrico</div>
+            </div>
+
+            <h3>Apertura de Vía Aérea</h3>
+            <ul>
+                <li><b>Maniobra frente-mentón (MFM):</b> Extensión moderada del cuello en niños, posición neutra en lactantes.</li>
+                <li><b>Tracción mandibular:</b> En caso de sospecha de traumatismo cervical.</li>
+                <li><b>Cánula orofaríngea:</b> Tamaño = distancia incisivos-ángulo mandíbula. En lactantes: introducir con convexidad hacia arriba. En niños: concavidad hacia arriba y rotar 180°.</li>
+            </ul>
+
+            <h3>Ventilaciones de Rescate</h3>
+            <ul>
+                <li><b>Lactantes (&lt;1 año):</b> Técnica boca a boca-nariz.</li>
+                <li><b>Niños (&gt;1 año):</b> Boca a boca, pinzando la nariz.</li>
+                <li>5 insuflaciones de 1 segundo, comprobando elevación del tórax.</li>
+                <li>Si se usa bolsa autoinflable: 250 ml (prematuros), 500 ml (&lt;2 años), 1600-2000 ml (&gt;2 años). Oxígeno al 100% si es posible.</li>
+            </ul>
+
+            <h3>Compresiones Torácicas</h3>
+            <ul>
+                <li><b>Posición:</b> Mitad inferior del esternón, un través de dedo por encima de la apófisis xifoides.</li>
+                <li><b>Lactantes:</b> Dos dedos perpendiculares al tórax, o técnica de los dos pulgares rodeando el tórax con las manos.</li>
+                <li><b>Niños:</b> Talón de una mano en la zona de compresión, brazo extendido vertical al pecho. Si es necesario, dos manos.</li>
+                <li><b>Profundidad:</b> Al menos 1/3 del diámetro AP del tórax (aprox. 4 cm en lactantes, 5 cm en niños).</li>
+                <li><b>Relación C/V:</b> <b>15:2</b> para dos reanimadores. 30:2 si se está solo o es un adulto/joven.</li>
+                <li><b>Frecuencia:</b> 100-120 compresiones/minuto.</li>
+            </ul>
+
+            <h3>Desfibrilador Externo Automatizado (DEA)</h3>
+            <ul>
+                <li><b>&gt;8 años o &gt;25 kg:</b> Parches de adulto.</li>
+                <li><b>1-8 años:</b> Preferiblemente con atenuadores o parches pediátricos (carga 50-75 J). Si no hay, usar parches de adulto.</li>
+                <li><b>&lt;1 año:</b> Uso aceptable, preferiblemente con atenuadores.</li>
+                <li><b>Energía de desfibrilación manual:</b> 4 J/kg.</li>
+            </ul>
+
+            <div class="glossary-box">
+                <h3>Glosario del Módulo 3</h3>
+                <div class="glossary-item">
+                    <span class="term">MFM:</span>
+                    <div class="definition">Maniobra Frente-Mentón. Técnica para abrir la vía aérea extendiendo el cuello y elevando el mentón.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">DEA:</span>
+                    <div class="definition">Desfibrilador Externo Automatizado. Dispositivo que analiza el ritmo y administra descargas si son necesarias.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">OVACE:</span>
+                    <div class="definition">Obstrucción de la Vía Aérea por Cuerpo Extraño. En lactantes: alternar 5 golpes interscapulares con 5 compresiones torácicas. En niños: golpes interscapulares y compresiones abdominales (Heimlich).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 4 -->
+        <section class="module-section" id="pediatric-als">
+            <h2>Módulo 4: Soporte Vital Avanzado (SVAP)</h2>
+            <h3>Control de la Vía Aérea</h3>
+            <p>La intubación endotraqueal constituye el método definitivo para asegurar la permeabilidad y el aislamiento de la vía aérea. Garantiza ventilación adecuada, previene aspiración y permite administrar fármacos.</p>
+            
+            <h4>Calibre del Tubo Endotraqueal (TET)</h4>
+            <table>
+                <tr>
+                    <th>Edad</th>
+                    <th>TET sin balón (mm)</th>
+                    <th>TET con balón (mm)</th>
+                    <th>Profundidad oral (cm)</th>
+                </tr>
+                <tr>
+                    <td>Prematuro</td>
+                    <td>EG/10</td>
+                    <td>No se usan</td>
+                    <td>6,5-7 (10-12 sem)</td>
+                </tr>
+                <tr>
+                    <td>A término</td>
+                    <td>3,5</td>
+                    <td>No se usan habitualmente</td>
+                    <td>&gt;9</td>
+                </tr>
+                <tr>
+                    <td>Lactante</td>
+                    <td>3,5-4,0</td>
+                    <td>3,0-3,5</td>
+                    <td>nº tubo × 3</td>
+                </tr>
+                <tr>
+                    <td>&gt;2 años</td>
+                    <td>Edad/4 + 4</td>
+                    <td>Edad/4 + 3,5</td>
+                    <td>12 + (edad/2)</td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <strong>Tubos con balón:</strong> Actualmente se recomienda su uso también en lactantes y niños pequeños, ya que son seguros y eficaces en situaciones de baja distensibilidad pulmonar o fugas aéreas. Controlar presión de inflado &lt; 25 cmH₂O.
+            </div>
+
+            <h3>Acceso Vascular</h3>
+            <p>Si no se consigue vía periférica en 3 intentos o 90 segundos, canalizar <b>Vía Intraósea (IO)</b>.</p>
+            <ul>
+                <li><b>Vía periférica:</b> Venas antecubitales preferidas. Catéteres sobre aguja (angiocatéteres). Después de cada fármaco, bolo de SF (2-5 ml) y elevar extremidad.</li>
+                <li><b>Vía intraósea:</b> Tibia proximal (&lt;6 años), maléolo tibial interno (&gt;6 años), húmero proximal (adolescentes/adultos). Permite administrar cualquier fármaco y fluidos con rapidez similar a vía venosa.</li>
+                <li><b>Vía endotraqueal:</b> Solo si no hay otro acceso y el paciente está intubado. Adrenalina: 0,1 mg/kg. Atropina: 0,03 mg/kg.</li>
+            </ul>
+
+            <h3>Algoritmos de Ritmos</h3>
+            
+            <div class="img-container">
+                <svg width="700" height="380" viewBox="0 0 700 380">
+                    <defs>
+                        <linearGradient id="alg-grad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#1976d2"/>
+                            <stop offset="100%" stop-color="#0d47a1"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- PCR Start -->
+                    <rect x="250" y="10" width="200" height="50" rx="8" fill="url(#alg-grad)"/>
+                    <text x="350" y="40" text-anchor="middle" font-weight="bold" fill="white" font-size="13">PARADA CARDIACA</text>
+                    <text x="350" y="55" text-anchor="middle" font-size="10" fill="white">RCPB 15:2 + O₂</text>
+
+                    <path d="M350,60 L350,90" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Monitor -->
+                    <rect x="250" y="90" width="200" height="45" rx="8" fill="#fff" stroke="#ff9800" stroke-width="3"/>
+                    <text x="350" y="117" text-anchor="middle" font-weight="bold" fill="#e65100" font-size="12">Monitorizar / Analizar ritmo</text>
+
+                    <path d="M250,112 L150,112 L150,140" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+                    <path d="M450,112 L550,112 L550,140" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+
+                    <!-- Non-shockable -->
+                    <rect x="50" y="140" width="200" height="45" rx="8" fill="#fff" stroke="#1565c0" stroke-width="3"/>
+                    <text x="150" y="167" text-anchor="middle" font-weight="bold" fill="#0d47a1" font-size="12">NO DESFIBRILABLE</text>
+
+                    <!-- Shockable -->
+                    <rect x="450" y="140" width="200" height="45" rx="8" fill="#fff" stroke="#1565c0" stroke-width="3"/>
+                    <text x="550" y="167" text-anchor="middle" font-weight="bold" fill="#0d47a1" font-size="12">DESFIBRILABLE</text>
+
+                    <!-- Non-shockable path -->
+                    <path d="M150,185 L150,220" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+                    <rect x="50" y="220" width="200" height="140" rx="8" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+                    <text x="150" y="245" text-anchor="middle" font-weight="bold" fill="#0d47a1" font-size="11">Adrenalina 0,01 mg/kg IV/IO</text>
+                    <text x="150" y="265" text-anchor="middle" font-size="10" fill="#333">RCP 2 min → Reevaluar</text>
+                    <text x="150" y="285" text-anchor="middle" font-size="10" fill="#333">Repetir Adrenalina cada 3-5 min</text>
+                    <text x="150" y="305" text-anchor="middle" font-size="10" fill="#333">Buscar 4H/4T</text>
+                    <text x="150" y="325" text-anchor="middle" font-size="10" fill="#333">Líquidos 20ml/kg si AESP</text>
+                    <text x="150" y="345" text-anchor="middle" font-size="10" fill="#333">Atropina si bradicardia vagal</text>
+
+                    <!-- Shockable path -->
+                    <path d="M550,185 L550,220" stroke="#333" stroke-width="2" marker-end="url(#arrowEnd)"/>
+                    <rect x="450" y="220" width="200" height="140" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+                    <text x="550" y="245" text-anchor="middle" font-weight="bold" fill="#e65100" font-size="11">CHOQUE 4 J/kg</text>
+                    <text x="550" y="265" text-anchor="middle" font-size="10" fill="#333">RCP 2 min inmediatamente</text>
+                    <text x="550" y="285" text-anchor="middle" font-size="10" fill="#333">Si persiste: 2º Choque 4 J/kg</text>
+                    <text x="550" y="305" text-anchor="middle" font-size="10" fill="#333">RCP 2 min + Adrenalina 0,01 mg/kg</text>
+                    <text x="550" y="325" text-anchor="middle" font-size="10" fill="#333">3er Choque 4 J/kg</text>
+                    <text x="550" y="345" text-anchor="middle" font-size="10" fill="#333">Amiodarona 5 mg/kg + 4º Choque</text>
+                </svg>
+                <div class="img-caption">Figura 5: Algoritmo unificado de RCP Avanzada</div>
+            </div>
+
+            <h3>Ritmos No Desfibrilables</h3>
+            <p>Incluyen asistolia, bradicardia grave y actividad eléctrica sin pulso (AESP). Son los más frecuentes en pediatría.</p>
+            <ul>
+                <li><b>Adrenalina:</b> 0,01 mg/kg (0,1 ml/kg de 1:10.000) IV/IO. Repetir cada 3-5 min.</li>
+                <li><b>AESP con sospecha de hipovolemia:</b> Bolo de cristaloide 20 ml/kg.</li>
+                <li><b>Bradicardia vagal:</b> Atropina 0,02 mg/kg (mínimo 0,1 mg).</li>
+                <li><b>PCR prolongada (&gt;10 min):</b> Considerar bicarbonato 1 mEq/kg.</li>
+                <li><b>Buscar causas reversibles (4H/4T):</b> Hipoxia, Hipovolemia, Hipo/Hiperkaliemia, Hipotermia / Neumotórax a tensión, Taponamiento, Tóxicos, Tromboembolismo.</li>
+            </ul>
+
+            <h3>Ritmos Desfibrilables</h3>
+            <p>Incluyen Fibrilación Ventricular (FV) y Taquicardia Ventricular sin pulso (TVsp). Son menos frecuentes en niños (&lt;15%).</p>
+            <ul>
+                <li><b>1er Choque:</b> 4 J/kg → RCP 2 min → Reevaluar.</li>
+                <li><b>2º Choque:</b> 4 J/kg → RCP 2 min → Reevaluar.</li>
+                <li><b>3er Choque:</b> Tras RCP 2 min, administrar <b>Adrenalina</b> 0,01 mg/kg → Choque 4 J/kg → RCP 2 min. Repetir adrenalina cada 3-5 min.</li>
+                <li><b>4º Choque:</b> Tras RCP 2 min, administrar <b>Amiodarona</b> 5 mg/kg → Choque 4 J/kg → RCP 2 min. Dosis máx. acumulativa: 15 mg/kg/día.</li>
+                <li><b>Lidocaína:</b> Alternativa a la amiodarona (1 mg/kg, máx. 3 mg/kg).</li>
+            </ul>
+
+            <div class="alert-box">
+                <strong>Clave:</strong> Tras cada descarga, reiniciar <b>inmediatamente</b> las compresiones torácicas sin comprobar el pulso. Las probabilidades de éxito de la siguiente descarga son mayores si van precedidas de 2 min de RCP.
+            </div>
+
+            <div class="glossary-box">
+                <h3>Glosario del Módulo 4</h3>
+                <div class="glossary-item">
+                    <span class="term">AESP:</span>
+                    <div class="definition">Actividad Eléctrica Sin Pulso. Ritmo organizado en ECG sin pulso palpable. Causas: hipovolemia, neumotórax a tensión, taponamiento, etc.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">4H y 4T:</span>
+                    <div class="definition">Causas reversibles de la PCR: Hipoxia, Hipovolemia, Hipo/Hiperkaliemia, Hipotermia / Neumotórax a Tensión, Taponamiento, Tóxicos, Tromboembolismo.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">DOPES:</span>
+                    <div class="definition">Acrónimo para diagnosticar deterioro súbito en paciente intubado: Desplazamiento, Obstrucción, Pneumotórax, Equipo, Estómago (distensión).</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Capnografía:</span>
+                    <div class="definition">Medición de CO₂ espirado. Confirma la correcta intubación y puede indicar calidad de RCP. Valor &gt;15 mmHg sugiere RCP adecuada.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 5 -->
+        <section class="module-section" id="drugs">
+            <h2>Módulo 5: Farmacología en RCP</h2>
+            <p>La administración de fármacos es complementaria a las maniobras de RCP de calidad. A continuación se resumen los principales fármacos utilizados:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fármaco</th>
+                        <th>Dosis IV/IO</th>
+                        <th>Dosis Endotraqueal</th>
+                        <th>Indicación Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Adrenalina</b></td>
+                        <td>0,01 mg/kg (0,1 ml/kg de 1:10.000)<br>Máx. 1 mg</td>
+                        <td>0,1 mg/kg (0,1 ml/kg de 1:1.000)<br>x10 dosis IV</td>
+                        <td>Todo tipo de PCR. Repetir cada 3-5 min.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Amiodarona</b></td>
+                        <td>5 mg/kg en bolo rápido<br>Máx. 15 mg/kg/día</td>
+                        <td>No</td>
+                        <td>FV/TV sin pulso refractaria a descargas. Administrar antes del 4º choque.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Atropina</b></td>
+                        <td>0,02 mg/kg (mín. 0,1 mg, máx. 0,5 mg)</td>
+                        <td>0,03 mg/kg</td>
+                        <td>Bradicardia vagal o bloqueo AV completo. Dosis mínima 0,1 mg para evitar bradicardia paradójica.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Adenosina</b></td>
+                        <td>0,1-0,2 mg/kg en bolo rápido (máx. 6-12 mg)</td>
+                        <td>No</td>
+                        <td>Taquicardia supraventricular (TPSV). Vida media 10 s. Repetir 2-3 veces si precisa.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Lidocaína</b></td>
+                        <td>1 mg/kg (máx. 3 mg/kg total)</td>
+                        <td>2-3 mg/kg</td>
+                        <td>Alternativa a amiodarona en FV/TV refractaria. Menos eficaz.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Bicarbonato Na</b></td>
+                        <td>1 mEq/kg (diluir al 50% con SF)</td>
+                        <td>No</td>
+                        <td>PCR prolongada (&gt;10 min) o acidosis metabólica grave (pH &lt; 7,1). Evitar uso rutinario.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Cloruro Cálcico</b></td>
+                        <td>20 mg/kg (0,2 ml/kg de 10%) diluir al medio</td>
+                        <td>No</td>
+                        <td>Hipocalcemia, hiperpotasemia, intoxicación por bloqueantes de canales de calcio.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Magnesio Sulfato</b></td>
+                        <td>25-50 mg/kg en 10-20 min (máx. 2 g)</td>
+                        <td>No</td>
+                        <td>Torsades de Pointes, hipomagnesemia documentada.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Glucosa</b></td>
+                        <td>0,5-1 g/kg (2-4 ml/kg de Glucosa 25%)</td>
+                        <td>No</td>
+                        <td>Solo en hipoglucemia documentada. No usar soluciones glucosadas como expansores.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Expansores</b></td>
+                        <td>20 ml/kg de cristaloide (SF, Ringer Lactato)</td>
+                        <td>No</td>
+                        <td>Shock hipovolémico, AESP con sospecha de hipovolemia. Repetir y reevaluar.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Consideraciones importantes</h3>
+            <ul>
+                <li><b>Vías de administración:</b> IV e IO son las preferidas. Tras cada fármaco, bolo de SF (2-5 ml, hasta 10 ml en vías distales) y elevar la extremidad para acelerar su llegada al corazón.</li>
+                <li><b>Adrenalina:</b> Dosis mayores no mejoran la supervivencia ni el pronóstico neurológico. No mezclar nunca con bicarbonato (se inactiva en soluciones alcalinas).</li>
+                <li><b>Amiodarona:</b> En paciente con pulso, administrar lentamente (10-20 min) para evitar hipotensión. En PCR, en bolo rápido.</li>
+                <li><b>Bicarbonato:</b> Efectos secundarios: aumenta acidosis intracelular, desvía curva de disociación de Hb a la izquierda, produce hipernatremia e hiperosmolaridad.</li>
+                <li><b>Glucosa:</b> Las soluciones glucosadas son hipotónicas y pueden empeorar lesiones isquémicas cerebrales. Reservar para hipoglucemias documentadas.</li>
+            </ul>
+
+            <div class="glossary-box">
+                <h3>Glosario del Módulo 5</h3>
+                <div class="glossary-item">
+                    <span class="term">Cronotropismo:</span>
+                    <div class="definition">Efecto que modifica la frecuencia cardíaca. La adrenalina tiene efecto cronotrópico positivo.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Inotropismo:</span>
+                    <div class="definition">Efecto que modifica la fuerza de contracción miocárdica. La adrenalina tiene efecto inotrópico positivo.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Vasopresión:</span>
+                    <div class="definition">La adrenalina induce vasoconstricción periférica, aumentando la presión diastólica y la perfusión coronaria durante la RCP.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Bolo:</span>
+                    <div class="definition">Administración rápida de un fármaco o fluido en una sola inyección intravenosa.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Módulo 6 -->
+        <section class="module-section" id="post-ethics">
+            <h2>Módulo 6: Cuidados Post-Resucitación y Aspectos Éticos</h2>
+            <h3>Recuperación de la Circulación Espontánea (RCE)</h3>
+            <p>Tras la RCE, los cuidados postresucitación son de carácter multidisciplinar para intentar lograr una recuperación neurológica completa:</p>
+            <ul>
+                <li><b>Vía Aérea y Oxigenación:</b> Intubación si es necesario, controlar PaO₂ normal y PaCO₂ (normocapnia). La hipocapnia puede causar vasoconstricción cerebral.</li>
+                <li><b>Circulación:</b> Mantener TA sistólica &gt; P5 para la edad. Evitar hipotensión. Considerar soporte inotrópico/vasopresor si precisa.</li>
+                <li><b>Neurológico:</b> Control estricto de temperatura. Evitar hipertermia (&gt;37,5°C). Considerar hipotermia terapéutica leve en casos seleccionados. Evitar hipotermia profunda (&lt;32°C).</li>
+                <li><b>Metabólico:</b> Control de glucemia (evitar hipo e hiperglucemia). Sedación y analgesia.</li>
+            </ul>
+
+            <h3>Consideraciones Éticas</h3>
+            <p>La RCP presenta importantes aspectos éticos basados en los principios de autonomía, beneficencia, no maleficencia y justicia distributiva.</p>
+
+            <h4>No iniciar RCP en:</h4>
+            <ul>
+                <li>Prematuros extremos (≤ 23 sem / ≤ 400g), excepto si vitalidad extrema o CIR.</li>
+                <li>Anencefalia o Trisomías 13/18 confirmadas.</li>
+                <li>Fetos con signos de muerte (ausencia de respiración y latido, maceración).</li>
+                <li>Entorno no seguro para el reanimador.</li>
+                <li>Orden expresa de no reanimar o situación terminal irreversible.</li>
+            </ul>
+
+            <h4>Suspender RCP si:</h4>
+            <ul>
+                <li>Se confirma enfermedad incurable.</li>
+                <li>No hay respuesta tras 10-20 min de RCP avanzada efectiva.</li>
+                <li>Riesgo para los reanimadores o están exhaustos.</li>
+            </ul>
+
+            <div class="alert-box">
+                <strong>Principio ético fundamental:</strong> Desde un punto de vista ético, la interrupción de la reanimación y el no iniciarla son dos decisiones similares. En caso de duda, siempre iniciar la reanimación y replantear la situación posteriormente.
+            </div>
+
+            <h3>Presencia de los padres</h3>
+            <p>Todos los equipos que pueden atender PCR en Pediatría deberían plantearse como objetivo la presencia de los padres durante la RCP, siempre que no interfiera con las maniobras de reanimación y se les proporcione apoyo emocional adecuado.</p>
+
+            <div class="glossary-box">
+                <h3>Glosario del Módulo 6</h3>
+                <div class="glossary-item">
+                    <span class="term">RCE:</span>
+                    <div class="definition">Recuperación de la Circulación Espontánea. Retorno de latido y perfusión detectable.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Normocapnia:</span>
+                    <div class="definition">Niveles normales de CO₂ en sangre arterial (35-45 mmHg). La hipocapnia (&lt;35 mmHg) puede causar vasoconstricción cerebral y empeorar la lesión isquémica.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Hipotermia terapéutica:</span>
+                    <div class="definition">Enfriamiento controlado del paciente (32-34°C) para proteger el cerebro tras la reanimación. Su uso debe ser valorado individualmente.</div>
+                </div>
+                <div class="glossary-item">
+                    <span class="term">Beneficencia:</span>
+                    <div class="definition">Principio ético que obliga a actuar en el mejor interés del paciente, maximizando los beneficios y minimizando los daños.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="module-section" id="quiz">
+            <h2>Módulo 7: Test de Autoevaluación</h2>
+            <p>Pon a prueba tus conocimientos con este cuestionario interactivo. Se seleccionarán <b>10 preguntas aleatorias</b> de un banco de 15 preguntas. Las respuestas correctas aparecerán en orden aleatorio cada vez. ¡Buena suerte!</p>
+            
+            <div class="quiz-container" id="quiz-app">
+                <div id="quiz-start">
+                    <svg width="120" height="120" viewBox="0 0 120 120" style="margin: 0 auto; display: block;">
+                        <circle cx="60" cy="60" r="55" fill="#e3f2fd" stroke="#1976d2" stroke-width="4"/>
+                        <path d="M40,60 L55,75 L85,45" fill="none" stroke="#4caf50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 style="text-align: center; color: #0d47a1; margin: 20px 0;">Test de Autoevaluación</h3>
+                    <p style="text-align: center; margin-bottom: 25px;">10 preguntas aleatorias de un banco de 15.<br>Necesitas 7 aciertos para aprobar.</p>
+                    <button id="start-btn" onclick="startQuiz()" class="btn-primary" style="display: inline-block;"> Comenzar Test</button>
+                </div>
+
+                <div id="quiz-active" style="display: none;">
+                    <div class="quiz-header">
+                        <span style="font-weight: bold; font-size: 1.1rem; color: #0d47a1;">📝 Cuestionario</span>
+                        <span class="quiz-counter" id="quiz-counter">Pregunta 1/10</span>
+                    </div>
+                    
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+                    </div>
+
+                    <div id="quiz-question-container">
+                        <!-- Questions injected here -->
+                    </div>
+
+                    <div class="feedback" id="feedback"></div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                        <button id="prev-btn" onclick="prevQuestion()" class="btn-primary" style="display: none; background: #757575;">← Anterior</button>
+                        <div style="flex: 1;"></div>
+                        <button id="next-btn" onclick="nextQuestion()" class="btn-primary">Siguiente →</button>
+                        <button id="finish-btn" onclick="finishQuiz()" class="btn-primary btn-success" style="display: none;">Finalizar Test</button>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="result-box">
+                    <h3>📊 Resultados del Test</h3>
+                    <div class="result-score" id="score-display"></div>
+                    <div class="result-bar">
+                        <div class="result-fill" id="result-fill"></div>
+                    </div>
+                    <p class="result-message" id="result-message"></p>
+                    <div id="review-section" style="text-align: left; margin-top: 25px;">
+                        <h4 style="text-align: center; color: #0d47a1;">Resumen de Respuestas:</h4>
+                        <div id="review-container"></div>
+                    </div>
+                    <button id="restart-btn" onclick="startQuiz()" class="btn-primary" style="display: inline-block; margin-top: 30px;">🔄 Reiniciar Test</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const btn = document.getElementById('toggle-btn');
+
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+            btn.classList.toggle('shifted');
+        }
+
+        function scrollToSection(id, element) {
+            let target;
+            if (id === 'intro') target = document.getElementById('intro');
+            else if (id === 'neonatal') target = document.getElementById('neonatal');
+            else if (id === 'pediatric-bls') target = document.getElementById('pediatric-bls');
+            else if (id === 'pediatric-als') target = document.getElementById('pediatric-als');
+            else if (id === 'drugs') target = document.getElementById('drugs');
+            else if (id === 'post-ethics') target = document.getElementById('post-ethics');
+            else if (id === 'quiz') target = document.getElementById('quiz');
+
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                if (element) element.classList.add('active');
+                
+                if (window.innerWidth < 768) {
+                    toggleSidebar();
+                }
+            }
+        }
+
+        // Scroll spy
+        const sections = document.querySelectorAll('.module-section, header');
+        const navItems = document.querySelectorAll('.nav-item');
+        const progressBar = document.getElementById('progress-bar');
+
+        window.addEventListener('scroll', () => {
+            let scrollPos = document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let progress = (scrollPos / height) * 100;
+            progressBar.style.width = progress + "%";
+
+            let current = "";
+            sections.forEach(section => {
+                if (scrollPos >= section.offsetTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            const navMap = ['mod-intro', 'neonatal', 'pediatric-bls', 'pediatric-als', 'drugs', 'post-ethics', 'quiz'];
+            const indices = [0, 1, 2, 3, 4, 5, 6];
+            
+            let foundIndex = -1;
+            navMap.forEach((id, idx) => {
+                if (current === id || (id === 'mod-intro' && (current === '' || current === 'intro'))) {
+                    foundIndex = idx;
+                }
+            });
+
+            navItems.forEach(item => item.classList.remove('active'));
+            if (foundIndex >= 0) navItems[foundIndex].classList.add('active');
+        });
+
+        // --- Quiz Logic ---
+        const questionBank = [
+            {
+                q: "¿Cuál es la relación compresión/ventilación recomendada en la RCP neonatal?",
+                options: ["15:2", "3:1", "30:2", "5:1"],
+                correct: 1
+            },
+            {
+                q: "¿Cuál es la dosis de adrenalina por vía intravenosa en neonatos y niños?",
+                options: ["0,1 mg/kg (1:1000)", "0,01 mg/kg (0,1 ml/kg de 1:10.000)", "0,03 mg/kg", "1 mg/kg"],
+                correct: 1
+            },
+            {
+                q: "¿Qué energía se recomienda para la desfibrilación en un niño?",
+                options: ["2 J/kg", "10 J/kg", "4 J/kg", "200 J fijos"],
+                correct: 2
+            },
+            {
+                q: "Si un recién nacido nace con líquido amniótico meconial y está deprimido, ¿qué se debe hacer?",
+                options: ["Estimular para que llore", "Intubar y aspirar tráquea", "Ventilar con mascarilla", "Ponerlo piel con piel"],
+                correct: 1
+            },
+            {
+                q: "¿Qué fármaco se recomienda en la fibrilación ventricular refractaria a la desfibrilación?",
+                options: ["Lidocaína", "Atropina", "Adrenalina", "Amiodarona (5 mg/kg)"],
+                correct: 3
+            },
+            {
+                q: "¿Cuál es la frecuencia de compresiones torácicas recomendada en RCP pediátrica?",
+                options: ["80-90 por minuto", "100-120 por minuto", "120-140 por minuto", "60 por minuto"],
+                correct: 1
+            },
+            {
+                q: "¿En qué caso está indicado el uso de bicarbonato sódico durante la reanimación?",
+                options: ["Siempre que haya parada", "Solo en asistolia", "En PCR prolongada (&gt;10 min) o acidosis grave", "En todos los prematuros"],
+                correct: 2
+            },
+            {
+                q: "¿Cuál es el sitio preferido para la vía intraósea en un niño menor de 6 años?",
+                options: ["Húmero proximal", "Esternón", "Tibia proximal (meseta tibial interna)", "Calcáneo"],
+                correct: 2
+            },
+            {
+                q: "¿Cuál es la fórmula para calcular el tamaño del tubo endotraqueal sin balón en niños &gt;2 años?",
+                options: ["(Edad/4) + 4", "(Edad/2) + 2", "Edad + 10", "Peso + 6"],
+                correct: 0
+            },
+            {
+                q: "¿Cuál es el tratamiento principal en la asistolia?",
+                options: ["Desfibrilación inmediata", "RCP y Adrenalina", "Amiodarona", "Atropina"],
+                correct: 1
+            },
+            {
+                q: "¿Con qué concentración de oxígeno (FiO₂) se recomienda iniciar la reanimación de un neonato a término?",
+                options: ["100% siempre", "21% (aire) o 30-35%", "50%", "40%"],
+                correct: 1
+            },
+            {
+                q: "¿Cuál es la profundidad recomendada para las compresiones en un lactante?",
+                options: ["2 cm", "4 cm (aprox 1/3 diámetro AP)", "6 cm", "Lo que permita el reanimador"],
+                correct: 1
+            },
+            {
+                q: "¿Cuál es la dosis de atropina recomendada?",
+                options: ["0,1 mg/kg", "0,02 mg/kg (mínimo 0,1 mg)", "1 mg fijo", "0,5 mg/kg"],
+                correct: 1
+            },
+            {
+                q: "¿Qué representan las 4T en la búsqueda de causas reversibles?",
+                options: ["Tos, Tensión, Trauma, Tóxicos", "Tensión neumotórax, Taponamiento, Tóxicos, Tromboembolismo", "Tiempo, Temperatura, Tubo, Trauma", "Ninguna de las anteriores"],
+                correct: 1
+            },
+            {
+                q: "En cuidados post-resucitación, ¿qué temperatura se debe evitar estrictamente?",
+                options: ["Hipertermia (&gt;37,5°C)", "36,5°C", "37°C", "Temperatura ambiente"],
+                correct: 0
+            }
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let quizActive = false;
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            // Prepare 10 random questions with shuffled options
+            let shuffledBank = shuffleArray([...questionBank]);
+            let selected = shuffledBank.slice(0, 10);
+            
+            currentQuestions = selected.map(item => {
+                let opts = [...item.options];
+                shuffleArray(opts);
+                return {
+                    q: item.q,
+                    options: opts,
+                    correctText: item.options[item.correct],
+                    answered: false,
+                    selectedAnswer: null
+                };
+            });
+
+            currentIndex = 0;
+            userAnswers = new Array(10).fill(null);
+            quizActive = true;
+
+            document.getElementById('quiz-start').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('quiz-active').style.display = 'block';
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            const container = document.getElementById('quiz-question-container');
+            const feedback = document.getElementById('feedback');
+            
+            // Update counter and progress
+            document.getElementById('quiz-counter').textContent = `Pregunta ${currentIndex + 1}/10`;
+            document.getElementById('quiz-progress-fill').style.width = `${((currentIndex + 1) / 10) * 100}%`;
+
+            // Build question HTML
+            let html = `
+                <div class="question-card">
+                    <div class="question-text">${q.q}</div>
+                    <div class="options-list">
+            `;
+
+            q.options.forEach((opt, idx) => {
+                let classes = "option-btn";
+                if (q.answered) {
+                    classes += " disabled";
+                    if (opt === q.correctText) classes += " correct";
+                    else if (opt === userAnswers[currentIndex] && opt !== q.correctText) classes += " incorrect";
+                }
+                html += `<div class="${classes}" onclick="selectAnswer(${idx})">${opt}</div>`;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+
+            // Feedback
+            feedback.style.display = q.answered ? 'block' : 'none';
+            if (q.answered) {
+                if (userAnswers[currentIndex] === q.correctText) {
+                    feedback.className = 'feedback success';
+                    feedback.innerHTML = '✅ ¡Correcto! Respuesta acertada.';
+                } else {
+                    feedback.className = 'feedback error';
+                    feedback.innerHTML = `❌ Incorrecto. La respuesta correcta era: <b>${q.correctText}</b>`;
+                }
+            }
+
+            // Navigation buttons
+            document.getElementById('prev-btn').style.display = currentIndex > 0 ? 'inline-block' : 'none';
+            document.getElementById('next-btn').style.display = (currentIndex < 9) ? 'inline-block' : 'none';
+            document.getElementById('finish-btn').style.display = (currentIndex === 9 && q.answered) ? 'inline-block' : 'none';
+        }
+
+        function selectAnswer(idx) {
+            const q = currentQuestions[currentIndex];
+            if (q.answered) return;
+
+            q.answered = true;
+            q.selectedAnswer = q.options[idx];
+            userAnswers[currentIndex] = q.options[idx];
+
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            let score = 0;
+            currentQuestions.forEach((q, i) => {
+                if (userAnswers[i] === q.correctText) score++;
+            });
+
+            document.getElementById('quiz-active').style.display = 'none';
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.style.display = 'block';
+
+            document.getElementById('score-display').textContent = `${score}/10`;
+            
+            const resultFill = document.getElementById('result-fill');
+            const resultMessage = document.getElementById('result-message');
+            const percentage = (score / 10) * 100;
+            resultFill.style.width = percentage + "%";
+            resultFill.style.background = score >= 7 ? 'linear-gradient(90deg, #4caf50, #00c853)' : (score >= 5 ? 'linear-gradient(90deg, #ff9800, #f57c00)' : 'linear-gradient(90deg, #f44336, #d32f2f)');
+
+            if (score >= 7) {
+                resultMessage.textContent = "🎉 ¡Excelente! Has aprobado con nota. Dominas los contenidos del curso.";
+                resultMessage.style.color = "#2e7d32";
+            } else if (score >= 5) {
+                resultMessage.textContent = " Aprobado, pero se recomienda repasar algunos módulos.";
+                resultMessage.style.color = "#e65100";
+            } else {
+                resultMessage.textContent = "⚠️ No aprobado. Se recomienda repasar el material teórico y volver a intentarlo.";
+                resultMessage.style.color = "#c62828";
+            }
+
+            // Build review
+            let reviewHtml = "";
+            currentQuestions.forEach((q, i) => {
+                const isCorrect = userAnswers[i] === q.correctText;
+                reviewHtml += `
+                    <div style="margin-bottom: 15px; padding: 14px; border-radius: 8px; background: ${isCorrect ? '#e8f5e9' : '#ffebee'}; border-left: 4px solid ${isCorrect ? '#4caf50' : '#f44336'};">
+                        <div style="font-weight: bold; font-size: 0.95rem; color: #111827;">${i + 1}. ${q.q}</div>
+                        <div style="font-size: 0.9rem; margin-top: 5px; color: ${isCorrect ? '#2e7d32' : '#c62828'}; font-weight: 600;">
+                            ${isCorrect ? '✅ Correcta' : '❌ Incorrecta'} - Respuesta correcta: <b>${q.correctText}</b>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('review-container').innerHTML = reviewHtml;
+
+            quizActive = false;
+        }
+    </script>
+</body>
+</html>
